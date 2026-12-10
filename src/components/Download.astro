@@ -1,6 +1,6 @@
 ---
 import Mark from './Mark.astro';
-import { RELEASES, REPO, VERSION, type Dict } from '../i18n';
+import { RELEASES, REPO, SOCIABUZZ, TRAKTEER, VERSION, type Dict } from '../i18n';
 interface Props { t: Dict }
 const { t } = Astro.props;
 const d = t.download;
@@ -23,6 +23,13 @@ const d = t.download;
     <p class="download__meta reveal">
       v{VERSION} · <a href={REPO}>{d.source}</a>
     </p>
+    <div class="download__support reveal" id="support">
+      <p>{d.support}</p>
+      <div class="download__support-links">
+        <a class="btn btn--sm" href={TRAKTEER} target="_blank" rel="noopener">{d.supportTrakteer}</a>
+        <a class="btn btn--sm" href={SOCIABUZZ} target="_blank" rel="noopener">{d.supportSociabuzz}</a>
+      </div>
+    </div>
     <pre class="download__cli reveal"><code><span class="p">$</span> cd tautdb/src-tauri && cargo tauri build</code></pre>
   </div>
 </section>

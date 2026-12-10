@@ -1,6 +1,8 @@
 export const REPO = 'https://github.com/kakeru007/TautDB';
 export const RELEASES = `${REPO}/releases/latest`;
 export const VERSION = '1.2.0';
+export const TRAKTEER = 'https://trakteer.id/tautDB';
+export const SOCIABUZZ = 'https://sociabuzz.com/tautdb/tribe';
 
 export type Lang = 'id' | 'en';
 
@@ -133,8 +135,11 @@ const id = {
     win: 'Windows x64',
     winFile: '.exe · .msi',
     source: 'Build dari sumber',
+    support: 'TautDB gratis. Dukung pengembangannya, termasuk biaya sertifikat code-signing macOS & Windows.',
+    supportTrakteer: 'Trakteer (Indonesia)',
+    supportSociabuzz: 'SociaBuzz (internasional)',
   },
-  footer: { made: 'Dibuat dengan Rust & Tauri 2.', license: 'Lisensi Apache-2.0', changelog: 'Changelog', issues: 'Laporkan masalah' },
+  footer: { support: 'Dukung', made: 'Dibuat dengan Rust & Tauri 2.', license: 'Lisensi Apache-2.0', changelog: 'Changelog', issues: 'Laporkan masalah' },
 };
 
 const en: typeof id = {
@@ -263,8 +268,11 @@ const en: typeof id = {
     win: 'Windows x64',
     winFile: '.exe · .msi',
     source: 'Build from source',
+    support: 'TautDB is free. Support its development, including macOS & Windows code-signing certificates.',
+    supportTrakteer: 'Trakteer (Indonesia)',
+    supportSociabuzz: 'SociaBuzz (international)',
   },
-  footer: { made: 'Built with Rust & Tauri 2.', license: 'Apache-2.0 license', changelog: 'Changelog', issues: 'Report an issue' },
+  footer: { support: 'Support', made: 'Built with Rust & Tauri 2.', license: 'Apache-2.0 license', changelog: 'Changelog', issues: 'Report an issue' },
 };
 
 export const dict = { id, en };
