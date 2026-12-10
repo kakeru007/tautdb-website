@@ -1,0 +1,97 @@
+---
+import type { Dict } from '../i18n';
+interface Props { t: Dict }
+const { t } = Astro.props;
+const c = t.studio.cards;
+---
+<section class="studio" id="studio">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker reveal">{t.studio.kicker}</p>
+      <h2 class="h2 reveal">{t.studio.title}</h2>
+    </div>
+
+    <div class="bento">
+      <article class="card card--wide reveal">
+        <div class="mock mock--grid" aria-hidden="true">
+          <div class="mg__tabs"><span>Columns</span><span class="on">Data</span><span>Indexes</span><span>FKs</span><span>DDL</span></div>
+          <table>
+            <thead><tr><th>id</th><th>email</th><th>status</th><th>updated_at</th></tr></thead>
+            <tbody>
+              <tr><td>1041</td><td>rani@toko.id</td><td>active</td><td>2026-12-09 21:04</td></tr>
+              <tr class="edited"><td>1042</td><td>budi@toko.id</td><td><span class="cell-edit">suspended</span></td><td>2026-12-10 08:12</td></tr>
+              <tr><td>1043</td><td>sari@toko.id</td><td>active</td><td>2026-12-10 08:15</td></tr>
+              <tr><td>1044</td><td>dewi@toko.id</td><td class="null">NULL</td><td>2026-12-10 08:16</td></tr>
+            </tbody>
+          </table>
+          <div class="mg__foot"><span class="tx">● TX</span><span>1 change</span><span class="btn-mini">Rollback</span><span class="btn-mini on">Commit</span></div>
+        </div>
+        <h3>{c.designer.name}</h3>
+        <p>{c.designer.body}</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="mock mock--code" aria-hidden="true">
+<pre><code><span class="ln"><span class="k">SELECT</span> c.name,</span><span class="ln">       <span class="f">SUM</span>(o.total) <span class="k">AS</span> revenue</span><span class="ln"><span class="k">FROM</span> orders o</span><span class="ln"><span class="k">JOIN</span> customers c</span><span class="ln">  <span class="k">ON</span> c.id = o.customer_id</span><span class="ln"><span class="k">GROUP BY</span> c.name<span class="caret"></span></span></code></pre>
+          <div class="ac"><span class="on">customer_id</span><span>created_at</span><span>currency</span></div>
+        </div>
+        <h3>{c.editor.name}</h3>
+        <p>{c.editor.body}</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="mock mock--erd" aria-hidden="true">
+          <svg viewBox="0 0 260 150">
+            <path class="erd-line" d="M92 40 C 130 40, 130 92, 168 92" />
+            <path class="erd-line" d="M92 112 C 120 112, 140 100, 168 100" />
+            <g class="erd-box"><rect x="8" y="16" width="84" height="50" rx="6"/><text x="16" y="32" class="t">customers</text><text x="16" y="47">PK  id</text><text x="16" y="59">name</text></g>
+            <g class="erd-box"><rect x="8" y="88" width="84" height="50" rx="6"/><text x="16" y="104" class="t">products</text><text x="16" y="119">PK  id</text><text x="16" y="131">sku</text></g>
+            <g class="erd-box hi"><rect x="168" y="60" width="84" height="62" rx="6"/><text x="176" y="76" class="t">orders</text><text x="176" y="91">PK  id</text><text x="176" y="103">customer_id</text><text x="176" y="115">product_id</text></g>
+          </svg>
+        </div>
+        <h3>{c.erd.name}</h3>
+        <p>{c.erd.body}</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="mock mock--prov" aria-hidden="true">
+          <div class="pv"><span class="pv__dot"></span><code>mariadb:11.4</code><span>Docker</span></div>
+          <div class="pv"><span class="pv__dot"></span><code>mysql:8.4</code><span>Podman</span></div>
+          <div class="pv"><span class="pv__dot"></span><code>postgres:17</code><span>Native</span></div>
+          <div class="pv__flow"><span>Provision</span>→<span>Audit</span>→<span>Clone</span>→<span>Diff</span></div>
+        </div>
+        <h3>{c.provision.name}</h3>
+        <p>{c.provision.body}</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="mock mock--audit" aria-hidden="true">
+          <div class="au"><span class="sev sev--err">error</span><span>3 tables use MyISAM</span></div>
+          <div class="au"><span class="sev sev--warn">warn</span><span><code>0000-00-00</code> in orders.paid_at</span></div>
+          <div class="au"><span class="sev sev--warn">warn</span><span>audit_log has no PK</span></div>
+          <div class="au"><span class="sev sev--ok">ok</span><span>utf8mb4 everywhere</span></div>
+        </div>
+        <h3>{c.audit.name}</h3>
+        <p>{c.audit.body}</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="mock mock--diff" aria-hidden="true">
+          <div class="df add">+ CREATE TABLE refunds (…)</div>
+          <div class="df mod">~ ALTER TABLE orders ADD COLUMN note</div>
+          <div class="df mod">~ CREATE INDEX idx_paid ON orders</div>
+          <div class="df add">+ ADD CONSTRAINT fk_refund_order</div>
+        </div>
+        <h3>{c.diff.name}</h3>
+        <p>{c.diff.body}</p>
+      </article>
+
+      <article class="card card--wide card--extras reveal">
+        <h3 class="extras__title">{t.studio.extrasTitle}</h3>
+        <ul class="extras">
+          {t.studio.extras.map((e) => <li>{e}</li>)}
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>

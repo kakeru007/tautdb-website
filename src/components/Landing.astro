@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from './Nav.astro';
+import Hero from './Hero.astro';
+import Engines from './Engines.astro';
+import How from './How.astro';
+import Studio from './Studio.astro';
+import Bench from './Bench.astro';
+import Security from './Security.astro';
+import Matrix from './Matrix.astro';
+import Download from './Download.astro';
+import Footer from './Footer.astro';
+import { dict, withBase, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = dict[lang];
+const home = withBase(lang === 'id' ? '' : 'en/');
+---
+<Base lang={lang}>
+  <a class="skip" href="#main">Skip to content</a>
+  <Nav t={t} home={home} />
+  <main id="main">
+    <Hero t={t} lang={lang} />
+    <Engines t={t} />
+    <How t={t} />
+    <Studio t={t} />
+    <Bench t={t} lang={lang} />
+    <Security t={t} />
+    <Matrix t={t} />
+    <Download t={t} />
+  </main>
+  <Footer t={t} />
+</Base>

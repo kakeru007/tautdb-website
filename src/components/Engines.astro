@@ -1,0 +1,21 @@
+---
+import type { Dict } from '../i18n';
+interface Props { t: Dict }
+const { t } = Astro.props;
+const engines = [
+  { n: 'MariaDB', v: '10.1 → 11.8' },
+  { n: 'MySQL', v: '8.4' },
+  { n: 'PostgreSQL', v: '13 → 17' },
+  { n: 'SQLite', v: '3' },
+];
+---
+<section class="engines" aria-label={t.engines}>
+  <div class="wrap engines__row">
+    <p class="engines__label">{t.engines}</p>
+    <ul class="engines__list">
+      {engines.map((e, i) => (
+        <li class="reveal" style={`--d:${i}`}><span>{e.n}</span><code>{e.v}</code></li>
+      ))}
+    </ul>
+  </div>
+</section>

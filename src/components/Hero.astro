@@ -1,0 +1,26 @@
+---
+import TransferViz from './TransferViz.astro';
+import { REPO, type Dict } from '../i18n';
+interface Props { t: Dict; lang: string }
+const { t, lang } = Astro.props;
+---
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow rise" style="--d:0"><span class="pulse"></span>{t.hero.eyebrow}</p>
+      <h1 class="hero__title rise" style="--d:1" set:html={t.hero.title} />
+      <p class="hero__sub rise" style="--d:2">{t.hero.sub}</p>
+      <div class="hero__cta rise" style="--d:3">
+        <a class="btn btn--green" href="#download">
+          {t.hero.primary}
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9m0 0 3.5-3.5M8 11 4.5 7.5M3 14h10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--line" href={REPO}>{t.hero.secondary} <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="hero__note rise" style="--d:4">{t.hero.note}</p>
+    </div>
+    <div class="hero__viz rise" style="--d:2">
+      <TransferViz t={t} lang={lang} />
+    </div>
+  </div>
+</section>

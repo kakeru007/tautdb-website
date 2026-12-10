@@ -1,0 +1,76 @@
+---
+import type { Dict } from '../i18n';
+interface Props { t: Dict; lang: string }
+const { t, lang } = Astro.props;
+const x = t.xfer;
+const strings = JSON.stringify({ ...x, lang });
+const lanes = [0, 1, 2, 3];
+---
+<figure class="xfer" data-xfer data-strings={strings} aria-label={x.title}>
+  <div class="xfer__chrome">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="xfer__title">{x.title}</span>
+    <span class="xfer__live" data-xfer-state>● live</span>
+  </div>
+
+  <div class="xfer__stage">
+    <div class="xnode xnode--src">
+      <span class="xnode__role">{x.source}</span>
+      <svg class="xnode__cyl" viewBox="0 0 64 72" aria-hidden="true">
+        <ellipse cx="32" cy="12" rx="26" ry="7" fill="#97D0A3"/>
+        <path d="M6 12v16a26 7 0 0 0 52 0V12a26 7 0 0 1-52 0Z" fill="#2E9E48"/>
+        <path d="M6 32v14a26 7 0 0 0 52 0V32a26 7 0 0 1-52 0Z" fill="#2E9E48" opacity=".85"/>
+        <path d="M6 50v10a26 7 0 0 0 52 0V50a26 7 0 0 1-52 0Z" fill="#2E9E48" opacity=".7"/>
+      </svg>
+      <strong>MariaDB 10.1</strong>
+      <code>{x.srcMode}</code>
+    </div>
+
+    <div class="xfer__lanes" aria-hidden="true">
+      {lanes.map((i) => (
+        <div class="lane" style={`--i:${i}`}>
+          <span class="pkt"></span><span class="pkt"></span><span class="pkt"></span>
+        </div>
+      ))}
+      <div class="xfer__crc" data-xfer-crc>crc32 ········</div>
+    </div>
+
+    <div class="xnode xnode--tgt">
+      <span class="xnode__role">{x.target}</span>
+      <svg class="xnode__cyl" viewBox="0 0 64 72" aria-hidden="true">
+        <ellipse cx="32" cy="12" rx="26" ry="7" fill="#F7BF90"/>
+        <path d="M6 12v16a26 7 0 0 0 52 0V12a26 7 0 0 1-52 0Z" fill="#EE7D1F"/>
+        <path d="M6 32v14a26 7 0 0 0 52 0V32a26 7 0 0 1-52 0Z" fill="#EE7D1F" opacity=".85"/>
+        <path d="M6 50v10a26 7 0 0 0 52 0V50a26 7 0 0 1-52 0Z" fill="#EE7D1F" opacity=".7"/>
+      </svg>
+      <strong>MariaDB 11.4</strong>
+      <code>{x.tgtMode}</code>
+    </div>
+  </div>
+
+  <div class="xfer__bars">
+    <div class="bar">
+      <span class="bar__label">{x.overall}</span>
+      <span class="bar__track"><span class="bar__fill" data-bar-all></span></span>
+      <span class="bar__val" data-bar-all-val>0%</span>
+    </div>
+    <div class="bar bar--table">
+      <span class="bar__label" data-bar-tbl-name>—</span>
+      <span class="bar__track"><span class="bar__fill" data-bar-tbl></span></span>
+      <span class="bar__val" data-bar-tbl-val>0</span>
+    </div>
+  </div>
+
+  <ol class="xfer__log" data-xfer-log></ol>
+
+  <div class="xfer__stats">
+    <div><b data-stat-rate>0</b><span>{x.rowsPerSec}</span></div>
+    <div><b data-stat-tables>0/5</b><span>{x.tables}</span></div>
+    <div><b data-stat-rows>0</b><span>{x.rows}</span></div>
+  </div>
+
+  <div class="stamp" data-xfer-stamp aria-hidden="true">
+    <span>{x.verified}</span>
+    <small>CRC32 · 5/5</small>
+  </div>
+</figure>

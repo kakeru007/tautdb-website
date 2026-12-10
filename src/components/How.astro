@@ -1,0 +1,35 @@
+---
+import type { Dict } from '../i18n';
+interface Props { t: Dict }
+const { t } = Astro.props;
+const h = t.how;
+---
+<section class="how" id="how">
+  <div class="wrap how__grid">
+    <div class="how__intro">
+      <p class="kicker reveal">{h.kicker}</p>
+      <h2 class="h2 reveal">{h.title}</h2>
+      <p class="lead reveal">{h.lead}</p>
+      <aside class="how__fail reveal">
+        <span class="how__fail-icon" aria-hidden="true">↺</span>
+        <div>
+          <strong>{h.fail.title}</strong>
+          <p>{h.fail.body}</p>
+        </div>
+      </aside>
+    </div>
+    <ol class="steps" data-steps>
+      <span class="steps__rail" aria-hidden="true"><span class="steps__fill"></span></span>
+      {h.steps.map((s, i) => (
+        <li class="step reveal" data-step>
+          <span class="step__num">{String(i + 1).padStart(2, '0')}</span>
+          <div class="step__body">
+            <h3>{s.name}</h3>
+            <p>{s.body}</p>
+            <code class="step__code">{s.code}</code>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

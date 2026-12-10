@@ -1,0 +1,24 @@
+---
+interface Props { size?: number; class?: string }
+const { size = 28, class: cls = '' } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 7);
+---
+<svg class={cls} width={size} height={Math.round(size * 140 / 120)} viewBox="0 0 120 140" aria-hidden="true">
+  <defs>
+    <clipPath id={`l${uid}`}><rect width="60" height="140" /></clipPath>
+    <clipPath id={`r${uid}`}><rect x="60" width="60" height="140" /></clipPath>
+  </defs>
+  <circle class="mark-dot" cx="60" cy="13" r="11" fill="#2E9E48" />
+  <g clip-path={`url(#l${uid})`} fill="#2E9E48">
+    <path d="M8 40A52 12 0 0 0 112 40V64A52 12 0 0 1 8 64Z" />
+    <path d="M8 72A52 12 0 0 0 112 72V94A52 12 0 0 1 8 94Z" />
+    <path d="M8 102A52 12 0 0 0 112 102V124A52 12 0 0 1 8 124Z" />
+    <ellipse cx="60" cy="40" rx="52" ry="12" fill="#97D0A3" />
+  </g>
+  <g clip-path={`url(#r${uid})`} fill="#EE7D1F">
+    <path d="M8 40A52 12 0 0 0 112 40V64A52 12 0 0 1 8 64Z" />
+    <path d="M8 72A52 12 0 0 0 112 72V94A52 12 0 0 1 8 94Z" />
+    <path d="M8 102A52 12 0 0 0 112 102V124A52 12 0 0 1 8 124Z" />
+    <ellipse cx="60" cy="40" rx="52" ry="12" fill="#F7BF90" />
+  </g>
+</svg>

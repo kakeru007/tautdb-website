@@ -1,0 +1,55 @@
+---
+import { REPO, type Dict } from '../i18n';
+interface Props { t: Dict; lang: string }
+const { t, lang } = Astro.props;
+const b = t.bench;
+// 50,000 rows per direction — tautdb/README.md, "Reproducible 6-Way Live Benchmarks"
+const rows = [
+  { from: 'PostgreSQL 17', to: 'MariaDB 11', mode: 'cross', rate: 116803, s: 0.43 },
+  { from: 'MySQL 8.4', to: 'MariaDB 11', mode: 'direct', rate: 114839, s: 0.44 },
+  { from: 'MySQL 8.4', to: 'MariaDB 11', mode: 'clone', rate: 106758, s: 0.47 },
+  { from: 'MariaDB 11', to: 'MySQL 8.4', mode: 'direct', rate: 98638, s: 0.51 },
+  { from: 'PostgreSQL 17', to: 'MySQL 8.4', mode: 'cross', rate: 91618, s: 0.55 },
+  { from: 'MariaDB 11', to: 'MySQL 8.4', mode: 'clone', rate: 83023, s: 0.6 },
+  { from: 'MySQL 8.4', to: 'PostgreSQL 17', mode: 'cross', rate: 42285, s: 1.18 },
+  { from: 'MariaDB 11', to: 'PostgreSQL 17', mode: 'cross', rate: 39829, s: 1.26 },
+] as const;
+const max = 120000;
+const fmt = new Intl.NumberFormat(lang === 'id' ? 'id-ID' : 'en-US');
+---
+<section class="bench" id="bench">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div>
+        <p class="kicker reveal">{b.kicker}</p>
+        <h2 class="h2 reveal">{b.title}</h2>
+      </div>
+      <p class="lead reveal">{b.lead}</p>
+    </div>
+
+    <ul class="legend reveal" aria-hidden="true">
+      <li><i class="m-clone"></i>{b.modes.clone}</li>
+      <li><i class="m-direct"></i>{b.modes.direct}</li>
+      <li><i class="m-cross"></i>{b.modes.cross}</li>
+    </ul>
+
+    <ol class="chart" data-chart>
+      {rows.map((r, i) => (
+        <li class={`chart__row m-${r.mode}`} style={`--w:${(r.rate / max) * 100}%; --d:${i}`}>
+          <span class="chart__dir">{r.from} <span aria-hidden="true">→</span> {r.to}</span>
+          <span class="chart__track">
+            <span class="chart__bar"></span>
+          </span>
+          <span class="chart__num"><b data-count={r.rate} data-locale={lang === 'id' ? 'id-ID' : 'en-US'}>{fmt.format(r.rate)}</b> <small>{b.unit}</small></span>
+          <span class="chart__sec">{r.s.toFixed(2)} s</span>
+          <span class="sr-only">{b.modes[r.mode]}</span>
+        </li>
+      ))}
+    </ol>
+
+    <div class="bench__foot reveal">
+      <p class="bench__env">{b.env}</p>
+      <p class="bench__repro"><span>{b.repro}</span> <code>./scripts/benchmark-6way.sh</code> <a href={`${REPO}/tree/main/tautdb/scripts`}>↗</a></p>
+    </div>
+  </div>
+</section>
