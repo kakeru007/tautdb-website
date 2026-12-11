@@ -12,6 +12,7 @@ const { t } = Astro.props;
       <a href={`${REPO}/issues`}>{t.footer.issues}</a>
       <a href={`${REPO}/blob/main/LICENSE`}>{t.footer.license}</a>
       <a href={`${REPO}/blob/main/TRADEMARK.md`}>{t.footer.trademark}</a>
+      <a href={`${REPO}${t.footer.aiHref}`}>{t.footer.ai}</a>
       <a href="#support">{t.footer.support}</a>
       <a href={REPO}>GitHub</a>
     </nav>
