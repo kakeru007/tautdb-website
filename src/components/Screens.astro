@@ -1,0 +1,44 @@
+---
+import { withBase, type Dict, type Lang } from '../i18n';
+interface Props { t: Dict; lang: Lang }
+const { t, lang } = Astro.props;
+const s = t.screens;
+const src = (file: string) => withBase(`screens/${lang}/${file}`);
+---
+<section class="screens" id="screens">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div>
+        <p class="kicker reveal">{s.kicker}</p>
+        <h2 class="h2 reveal">{s.title}</h2>
+      </div>
+      <p class="lead reveal">{s.lead}</p>
+    </div>
+
+    <figure class="shot shot--hero reveal">
+      <div class="shot__chrome" aria-hidden="true">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <span>{s.window}</span>
+      </div>
+      <a href={src('transfer.png')} target="_blank" rel="noopener" aria-label={s.open}>
+        <picture>
+          <source srcset={src('transfer.png')} media="(prefers-reduced-motion: reduce)" />
+          <img src={src('transfer-demo.gif')} width="1080" height="675" alt={s.gifAlt} loading="lazy" decoding="async" />
+        </picture>
+      </a>
+    </figure>
+
+    <ul class="shots">
+      {s.items.map((it, i) => (
+        <li class="reveal" style={`--d:${i + 1}`}>
+          <figure class="shot">
+            <a href={src(it.file)} target="_blank" rel="noopener" aria-label={`${it.name}: ${s.open}`}>
+              <img src={src(it.file)} width="2880" height="1800" alt={it.alt} loading="lazy" decoding="async" />
+            </a>
+            <figcaption>{it.name}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

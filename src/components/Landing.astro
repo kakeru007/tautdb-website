@@ -4,6 +4,7 @@ import Nav from './Nav.astro';
 import Hero from './Hero.astro';
 import Engines from './Engines.astro';
 import How from './How.astro';
+import Screens from './Screens.astro';
 import Studio from './Studio.astro';
 import Bench from './Bench.astro';
 import Security from './Security.astro';
@@ -23,6 +24,7 @@ const home = withBase(lang === 'id' ? '' : 'en/');
     <Hero t={t} lang={lang} />
     <Engines t={t} />
     <How t={t} />
+    <Screens t={t} lang={lang} />
     <Studio t={t} />
     <Bench t={t} lang={lang} />
     <Security t={t} />
