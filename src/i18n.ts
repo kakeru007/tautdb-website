@@ -1,6 +1,6 @@
 export const REPO = 'https://github.com/kakeru007/TautDB';
 export const RELEASES = `${REPO}/releases/latest`;
-export const VERSION = '1.2.0';
+export const VERSION = '1.2.1';
 export const TRAKTEER = 'https://trakteer.id/tautDB';
 export const SOCIABUZZ = 'https://sociabuzz.com/tautdb/tribe';
 
