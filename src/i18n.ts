@@ -15,7 +15,7 @@ const id = {
     description:
       'Studio database desktop open source untuk MariaDB, MySQL, PostgreSQL & SQLite. Migrasi dan upgrade LTS dengan verifikasi checksum CRC32 di setiap kolom dan baris.',
   },
-  nav: { how: 'Cara kerja', studio: 'Studio', bench: 'Benchmark', security: 'Keamanan', download: 'Unduh', switchLabel: 'EN', switchHref: 'en/' },
+  nav: { how: 'Cara kerja', screens: 'Tangkapan layar', studio: 'Studio', bench: 'Benchmark', security: 'Keamanan', download: 'Unduh', switchLabel: 'EN', switchHref: 'en/' },
   hero: {
     eyebrow: `Open source · macOS & Windows · v${VERSION}`,
     title: 'Pindahkan database.<br/><em>Semua barisnya ikut.</em>',
@@ -76,6 +76,19 @@ const id = {
       title: 'Kalau gagal di tengah jalan?',
       body: 'ROLLBACK penuh. Target kembali persis seperti sebelumnya. Mode atomik memakai DELETE, bukan TRUNCATE, supaya penghapusan pun bisa dibatalkan.',
     },
+  },
+  screens: {
+    kicker: 'Lihat aplikasinya',
+    title: 'Bukan ilustrasi. Ini layar TautDB yang sebenarnya.',
+    lead: 'Transfer MariaDB 10.1 → PostgreSQL 17 sebanyak 9.000 baris: petakan kolom, validasi, konfirmasi, lalu verifikasi. Semua gambar memakai database contoh.',
+    gifAlt: 'TautDB mentransfer 9.000 baris dari MariaDB 10.1 ke PostgreSQL 17: pemetaan kolom, validasi penuh, dialog konfirmasi, lalu hasil Terverifikasi identik dengan checksum CRC32 per kolom yang cocok',
+    window: 'Transfer kustom · MariaDB 10.1 → PostgreSQL 17',
+    open: 'Buka ukuran penuh',
+    items: [
+      { file: 'audit.png', name: 'Audit kesiapan upgrade', alt: 'Audit kesiapan upgrade MariaDB 10.1 ke 11.4: bisa di-upgrade dengan penyesuaian, ringkasan per database, dan daftar temuan' },
+      { file: 'query.png', name: 'Editor SQL, mode baca saja', alt: 'Editor SQL menjalankan query GROUP BY dalam mode baca saja dengan grid hasil per kota' },
+      { file: 'erd.png', name: 'Diagram ERD', alt: 'Diagram ERD database toko contoh dengan tabel, kunci, relasi foreign key, dan sebuah view' },
+    ],
   },
   studio: {
     kicker: 'Untuk kerja harian',
@@ -139,7 +152,7 @@ const id = {
     supportTrakteer: 'Trakteer (Indonesia)',
     supportSociabuzz: 'SociaBuzz (internasional)',
   },
-  footer: { support: 'Dukung', made: 'Dibuat dengan Rust & Tauri 2.', license: 'Lisensi Apache-2.0', changelog: 'Changelog', issues: 'Laporkan masalah' },
+  footer: { support: 'Dukung', made: 'Dibuat dengan Rust & Tauri 2.', license: 'Lisensi Apache-2.0', trademark: 'Nama & logo', changelog: 'Changelog', issues: 'Laporkan masalah' },
 };
 
 const en: typeof id = {
@@ -148,7 +161,7 @@ const en: typeof id = {
     description:
       'Open-source desktop database studio for MariaDB, MySQL, PostgreSQL & SQLite. LTS upgrades and migrations with CRC32 checksum verification of every column and row.',
   },
-  nav: { how: 'How it works', studio: 'Studio', bench: 'Benchmarks', security: 'Security', download: 'Download', switchLabel: 'ID', switchHref: '' },
+  nav: { how: 'How it works', screens: 'Screenshots', studio: 'Studio', bench: 'Benchmarks', security: 'Security', download: 'Download', switchLabel: 'ID', switchHref: '' },
   hero: {
     eyebrow: `Open source · macOS & Windows · v${VERSION}`,
     title: 'Move the database.<br/><em>Keep every row.</em>',
@@ -209,6 +222,19 @@ const en: typeof id = {
       title: 'What if it fails halfway?',
       body: 'Full ROLLBACK. The target goes back exactly as it was. Atomic mode uses DELETE rather than TRUNCATE, so even the delete can be undone.',
     },
+  },
+  screens: {
+    kicker: 'See the app',
+    title: 'Not an illustration. These are real TautDB screens.',
+    lead: 'A 9,000-row transfer from MariaDB 10.1 to PostgreSQL 17: map columns, validate, confirm, then verify. All images use a sample database.',
+    gifAlt: 'TautDB transferring 9,000 rows from MariaDB 10.1 to PostgreSQL 17: column mapping, full validation, confirmation dialog, then a Verified identical result with matching per-column CRC32 checksums',
+    window: 'Custom transfer · MariaDB 10.1 → PostgreSQL 17',
+    open: 'Open full size',
+    items: [
+      { file: 'audit.png', name: 'Upgrade readiness audit', alt: 'Upgrade readiness audit from MariaDB 10.1 to 11.4: upgradeable with adjustments, per-database summary, and a list of findings' },
+      { file: 'query.png', name: 'SQL editor, read-only mode', alt: 'SQL editor running a read-only GROUP BY query with a results grid per city' },
+      { file: 'erd.png', name: 'ERD diagram', alt: 'ERD of a sample shop database with tables, keys, foreign key relations, and a view' },
+    ],
   },
   studio: {
     kicker: 'For everyday work',
@@ -272,7 +298,7 @@ const en: typeof id = {
     supportTrakteer: 'Trakteer (Indonesia)',
     supportSociabuzz: 'SociaBuzz (international)',
   },
-  footer: { support: 'Support', made: 'Built with Rust & Tauri 2.', license: 'Apache-2.0 license', changelog: 'Changelog', issues: 'Report an issue' },
+  footer: { support: 'Support', made: 'Built with Rust & Tauri 2.', license: 'Apache-2.0 license', trademark: 'Name & logo', changelog: 'Changelog', issues: 'Report an issue' },
 };
 
 export const dict = { id, en };
