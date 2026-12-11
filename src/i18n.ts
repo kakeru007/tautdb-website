@@ -152,7 +152,7 @@ const id = {
     supportTrakteer: 'Trakteer (Indonesia)',
     supportSociabuzz: 'SociaBuzz (internasional)',
   },
-  footer: { support: 'Dukung', made: 'Dibuat dengan Rust & Tauri 2.', license: 'Lisensi Apache-2.0', trademark: 'Nama & logo', changelog: 'Changelog', issues: 'Laporkan masalah' },
+  footer: { support: 'Dukung', made: 'Dibuat dengan Rust & Tauri 2.', license: 'Lisensi Apache-2.0', trademark: 'Nama & logo', ai: 'Dibangun dengan bantuan AI', aiHref: '/blob/main/.github/README.id.md#dibangun-dengan-bantuan-ai', changelog: 'Changelog', issues: 'Laporkan masalah' },
 };
 
 const en: typeof id = {
@@ -298,7 +298,7 @@ const en: typeof id = {
     supportTrakteer: 'Trakteer (Indonesia)',
     supportSociabuzz: 'SociaBuzz (international)',
   },
-  footer: { support: 'Support', made: 'Built with Rust & Tauri 2.', license: 'Apache-2.0 license', trademark: 'Name & logo', changelog: 'Changelog', issues: 'Report an issue' },
+  footer: { support: 'Support', made: 'Built with Rust & Tauri 2.', license: 'Apache-2.0 license', trademark: 'Name & logo', ai: 'Built with AI assistance', aiHref: '#built-with-ai-assistance', changelog: 'Changelog', issues: 'Report an issue' },
 };
 
 export const dict = { id, en };
