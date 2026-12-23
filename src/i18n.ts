@@ -1,6 +1,6 @@
 export const REPO = 'https://github.com/kakeru007/TautDB';
 export const RELEASES = `${REPO}/releases/latest`;
-export const VERSION = '1.2.1';
+export const VERSION = '1.3.0';
 export const TRAKTEER = 'https://trakteer.id/tautDB';
 export const SOCIABUZZ = 'https://sociabuzz.com/tautdb/tribe';
 
@@ -144,7 +144,7 @@ const id = {
     title: 'Upgrade berikutnya tidak perlu bikin deg-degan.',
     sub: 'Gratis dan open source di bawah lisensi Apache-2.0.',
     mac: 'macOS',
-    macFile: '.dmg · Apple Silicon',
+    macFile: '.dmg · Apple Silicon & Intel (x86_64)',
     win: 'Windows x64',
     winFile: '.exe · .msi',
     source: 'Build dari sumber',
@@ -290,7 +290,7 @@ const en: typeof id = {
     title: 'Your next upgrade doesn’t have to be nerve-wracking.',
     sub: 'Free and open source under the Apache-2.0 license.',
     mac: 'macOS',
-    macFile: '.dmg · Apple Silicon',
+    macFile: '.dmg · Apple Silicon & Intel (x86_64)',
     win: 'Windows x64',
     winFile: '.exe · .msi',
     source: 'Build from source',
