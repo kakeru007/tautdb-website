@@ -110,7 +110,7 @@ p { margin: 0; }
 .nav__brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 700 20px/1 var(--display); letter-spacing: -0.02em; }
 .nav__brand:hover .mark-dot { animation: hop 0.6s var(--ease-spring); }
 .nav__links { display: flex; gap: 28px; margin-left: 12px; }
-.nav__links a { text-decoration: none; font-size: 15px; color: var(--ink-2); position: relative; }
+.nav__links a { text-decoration: none; white-space: nowrap; font-size: 15px; color: var(--ink-2); position: relative; }
 .nav__links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 1.5px; background: var(--green); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease-out); }
 .nav__links a:hover::after { transform: scaleX(1); }
 .nav__actions { margin-left: auto; display: flex; align-items: center; gap: 14px; }
@@ -502,6 +502,8 @@ p { margin: 0; }
 
 /* ============ responsive ============ */
 @media (max-width: 1020px) {
+  .nav__inner { gap: 20px; }
+  .nav__links { gap: 18px; margin-left: 0; }
   .hero__grid, .how__grid { grid-template-columns: 1fr; gap: 56px; }
   .how__intro { position: static; }
   .xfer { transform: none; }
@@ -511,6 +513,12 @@ p { margin: 0; }
   .shots { grid-template-columns: repeat(2, 1fr); }
   .chart__row { grid-template-columns: 200px 1fr 150px; }
   .chart__sec { display: none; }
+}
+@media (max-width: 860px) {
+  .nav__inner { gap: 14px; }
+  .nav__links { gap: 14px; }
+  .nav__links a { font-size: 14px; }
+  .nav__actions { gap: 8px; }
 }
 @media (max-width: 760px) {
   body { font-size: 16px; }
@@ -532,6 +540,11 @@ p { margin: 0; }
   .step__num { left: -52px; width: 34px; height: 34px; }
   .steps__rail { left: 16px; }
   .how, .screens, .bench, .studio, .security, .matrix, .download { padding-block: 88px; }
+}
+
+/* Tautan kode sumber tetap ada di hero dan footer. */
+@media (max-width: 350px) {
+  .nav__gh { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
